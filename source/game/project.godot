@@ -1,0 +1,82 @@
+config_version=5
+[application]
+config/name="The Garden, New Year's Eve"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7")
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+[audio]
+driver/driver="Dummy"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=2
+limits/opengl/max_lights_per_object=12
+[shader_globals]
+
+torch={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+pop={
+"type": "float",
+"value": 99.0
+}
+hole={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+band_skin={
+"type": "sampler2D",
+"value": "res://textures/band_skin.png"
+}
+band_relief={
+"type": "sampler2D",
+"value": "res://textures/band_relief.png"
+}
+band_marks={
+"type": "sampler2D",
+"value": "res://textures/band_marks.png"
+}
+face_relief={
+"type": "sampler2D",
+"value": "res://textures/faces_relief.png"
+}
+face_marks={
+"type": "sampler2D",
+"value": "res://textures/faces_marks.png"
+}
+hair_atlas={
+"type": "sampler2D",
+"value": "res://textures/hair_atlas.png"
+}
+face_skin={
+"type": "sampler2D",
+"value": "res://textures/faces_skin.png"
+}
+stage_col={"type":"color","value":Color(0.75,0.95,1,1)}
+stage_b={"type":"color","value":Color(0.3,0.4,1,1)}
+stage_power={"type":"float","value":1.0}
+dog_pos={"type":"vec3","value":Vector3(13,6,2)}
+player_pos={"type":"vec3","value":Vector3(0,0,8)}
+house={"type":"float","value":1.0}
+lamp={"type":"float","value":1.0}
+hype={"type":"float","value":0.3}
+ship={"type":"float","value":0.0}
+focus={"type":"vec4","value":Vector4(0, 0, 0, 0)}
+ocean={"type":"float","value":0.0}
+show_t={"type":"float","value":0.0}
+party={"type":"float","value":0.0}
+glass={"type":"vec4","value":Vector4(0, 0, 0, 0)}
+lane_a={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+lane_b={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}

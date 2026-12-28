@@ -1,0 +1,14 @@
+#!/bin/bash
+export GALLIUM_OVERRIDE_CPU_CAPS=avx   # some cloud CPUs crash the software renderer without this (Illegal instruction); harmless elsewhere
+# shots.sh GODOT OUT_DIR : renders the standard review stills with software GL
+# Three processes side by side, so the full set takes a few minutes.
+mkdir -p "$2"; P="$(cd "$(dirname "$0")/../game" && pwd)"; K=$(sed -n '/^const SHOTS/,/^}/p' "$P/scripts/main.gd" | grep -oE '[a-z_0-9]+ = \[V' | cut -d' ' -f1)
+for i in 0 1 2; do SHOT_ONLY=$(echo "$K" | awk "NR%3==$i" | paste -sd,) timeout 500 xvfb-run -a -s "-screen 0 1280x720x24" "$1" --path "$P" --resolution 1280x720 -- --shots="$2" 2>&1 | grep -E 'ERROR|SCRIPT|tris| at:' | grep -v vsync & done; wait
+cd "$2" && ffmpeg -v error -y -i faces.png -i ceiling.png -i stagefront.png -i stagefront2.png -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[a][b]vstack,scale=1920:-1" -frames:v 1 close.png
+ffmpeg -v error -y -i whale_under.png -i whale_side.png -i whale_wide.png -i whale_stage.png -i dolphins.png -i whale_enter.png -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[4][5]hstack[c];[a][b][c]vstack=3,scale=1920:-1" -frames:v 1 whale.png
+ffmpeg -v error -y -i ship_front.png -i ship_side.png -i ship_fire.png -i ship_sea.png -i ship_gun.png -i ship_flag.png -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[4][5]hstack[c];[a][b][c]vstack=3,scale=1920:-1" -frames:v 1 ship.png
+ffmpeg -v error -y -i cart_front.png -i cart_wide.png -i cart_fish.png -i cart_ride.png -i cart_back.png -i cart_floor.png -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[4][5]hstack[c];[a][b][c]vstack=3,scale=1920:-1" -frames:v 1 cart.png
+ffmpeg -v error -y -i glass_floor.png -i glass_side.png -i glass_wide.png -i glass_close.png -i glass_band.png -i glass_drop.png -i glass_amber.png -i glass_smoke.png -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[4][5]hstack[c];[6][7]hstack[d];[a][b][c][d]vstack=4,scale=1920:-1" -frames:v 1 glass.png
+ffmpeg -v error -y -i rain_huddle.png -i rain_row.png -i rain_wave.png -i rain_amber.png -i rain_side.png -i rain_close.png -i cats_dogs.png -i cats_near.png -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[4][5]hstack[c];[6][7]hstack[d];[a][b][c][d]vstack=4,scale=1920:-1" -frames:v 1 rain.png
+ffmpeg -v error -y -i hendge_bed.png -i hendge_fold.png -i hendge_pile.png -i hendge_lizards.png -i hendge_tela.png -i hendge_wolfe.png -i hendge_beast.png -i hendge_floor.png -i hendge_top.png -i hendge_bird.png -i hendge_side.png -i hendge_wide.png -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[4][5]hstack[c];[6][7]hstack[d];[8][9]hstack[e];[10][11]hstack[f];[a][b][c][d][e][f]vstack=6,scale=1920:-1" -frames:v 1 hendge.png
+ffmpeg -v error -y -i dance.png -i reveal.png -i under.png -i drop.png -i seats.png -i landing.png -i countdown.png -i midnight.png -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[4][5]hstack[c];[6][7]hstack[d];[a][b][c][d]vstack=4,scale=1600:-1" -frames:v 1 sheet.png

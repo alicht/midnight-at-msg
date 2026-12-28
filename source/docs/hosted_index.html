@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>“Please Play Demand at MSG” Productions presents: Phish – Midnight at the Garden</title>
+<meta name="description" content="18 Phish New Year's Eve shows, rebuilt in 3D. Swipe through them on a phone, or walk around the room on a computer.">
+<meta property="og:title" content="“Please Play Demand at MSG” Productions presents: Phish – Midnight at the Garden">
+<meta property="og:description" content="18 Phish New Year's Eve shows, rebuilt in 3D. Swipe through them on a phone, or walk around the room on a computer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alicht.github.io/midnight-at-msg/">
+<meta property="og:image" content="https://alicht.github.io/midnight-at-msg/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A 3D film of 18 Phish New Year's Eve shows at Madison Square Garden: press Start and watch, or walk around the room yourself. No sound. Not made or endorsed by Phish or Madison Square Garden.">
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+
+#front{position:fixed;inset:0;z-index:5;overflow:auto;background:#06080d;color:#f6efe0;font-family:system-ui,-apple-system,"Helvetica Neue",sans-serif;display:flex;align-items:center;justify-content:center;touch-action:auto;transition:opacity .5s}
+#slides,#shade{position:fixed;inset:0;overflow:hidden}
+#slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:drift 40s infinite}
+#shade{background:linear-gradient(rgba(4,6,12,.62),rgba(4,6,12,.52) 60%,rgba(4,6,12,.8))}
+@keyframes drift{0%{opacity:0;transform:scale(1.02)}3%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#slides img{animation:none}#slides img:first-child{opacity:1}}
+#front main{position:relative;max-width:900px;padding:22px 24px 30px;text-align:center;box-sizing:border-box;margin:auto}
+#front h1{font:400 clamp(52px,min(8.4vw,13vh),118px)/1.04 Marquee,Impact,sans-serif;text-transform:uppercase;letter-spacing:.012em;color:#ffcc40;text-shadow:0 0 34px rgba(255,170,30,.5),0 4px 0 #7a3d00,0 6px 22px #000;margin:0 0 14px;text-wrap:balance}
+#front p{font-size:18px;line-height:1.45;margin:0 auto 14px;max-width:700px;color:#d8dfe9;text-shadow:0 1px 8px #000;text-wrap:balance}
+#front p.big{font-size:clamp(18px,2vw,23px);color:#fff}
+#front .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px auto 14px;max-width:none}
+#front .row.small{margin:18px auto;gap:10px}
+#front button{font:600 17px system-ui,-apple-system,sans-serif;color:#eef2f7;background:rgba(46,58,82,.92);border:0;border-radius:9px;padding:11px 18px;cursor:pointer}
+#front button.gold{font-size:22px;background:#ffcc40;color:#14100a;padding:20px 28px}
+#front button:hover{filter:brightness(1.12)}#front button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#front button[disabled]{opacity:.45;cursor:default;filter:none}
+#wait{margin:18px auto;max-width:480px;font-size:19px;font-weight:600;color:#ffcc40}#wait[hidden]{display:none}
+#wait i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden}#wait b{display:block;height:100%;width:100%;background:#ffcc40;transform-origin:0 0;transform:scaleX(0);transition:transform .3s linear}
+@font-face{font-family:Marquee;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
+#front p.by{max-width:none;font-size:clamp(17px,1.8vw,23px);color:#ffe9b0;margin-bottom:12px}#front p.sub{max-width:none;font-size:clamp(18px,1.9vw,24px);font-weight:600;color:#ffe9b0;margin-bottom:20px}
+#front p.tiny{font-size:13px;color:#aab4c2}
+#film{position:fixed;inset:0;background:#000}#film[hidden]{display:none}#film video{width:100%;height:100%;object-fit:cover;display:block}
+#fcap{position:absolute;left:0;right:0;bottom:0;display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:60px 24px 20px;background:linear-gradient(transparent,rgba(4,6,12,.86))}
+#fcap b{color:#ffcc40;font-size:14px}#fcap h2{margin:4px 0;font-size:28px;line-height:1.15}#fcap p{margin:0;font-size:16px;max-width:560px;text-wrap:pretty}#fcap>div:last-child{display:flex;gap:14px;align-items:center;font-size:15px;color:#d8dfe9}#front #fnext{font-size:18px;padding:13px 20px}
+#reel{position:fixed;inset:0;background:#000;overflow:hidden;touch-action:manipulation}#reel[hidden],#rend[hidden]{display:none}#reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}#reel video.on{opacity:1}
+#bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:3px}#bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}#bars i.on{background:#ffcc40}
+#rcap{position:absolute;left:0;right:0;bottom:0;padding:70px 20px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(4,6,12,.9) 45%)}#rcap b{white-space:pre;color:#ffcc40;font-size:15px}#rcap h2{margin:4px 0;font-size:28px;line-height:1.15}#front #rcap p{margin:0 0 16px;font-size:16px;text-align:left;text-wrap:pretty}#rcap div{display:flex;gap:12px}#front #rcap button{flex:1;font-size:18px;padding:15px 10px}#front #rcap #rnext{flex:2}
+#rend{position:absolute;inset:0;background:rgba(6,8,13,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}#rend h2{font-size:32px;margin:0 0 12px}
+@media (max-width:599px){#front main{padding-left:14px;padding-right:14px}#front p.by{font-size:min(15px,3.8vw)}#front p.sub{font-size:min(16px,4.1vw)}#front button.gold{font-size:19px;padding:18px 20px}}
+@media (orientation:landscape){#reel video{object-fit:contain}#front #rcap p{display:none}}
+		</style>
+		
+
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="front">
+			<div id="slides">__SLIDES__</div><div id="shade"></div>
+			<main>
+				<p class="by">“Please Play Demand at MSG” Productions presents:</p>
+				<h1>Phish – Midnight at the&nbsp;Garden</h1>
+				<p class="sub">18 Phish New Year's Eve shows, rebuilt in 3D</p>
+				<p class="big">On New Year's Eve at Madison Square Garden, Phish stages one huge surprise: a flying hot dog, a pirate ship, a stage full of clones.</p>
+				<p>Just watch, one show after another, or drag the picture to walk around the room yourself.</p>
+				<div class="row"><button class="gold" data-go="walk">Start in order, 1995 to 2025</button><button class="gold" data-go="shuffle">Shuffle the years</button></div>
+				<div id="wait" hidden><span id="say">Opening the doors</span><i><b id="fill"></b></i></div>
+				<p class="row small"><button data-go="check">Test my computer</button></p>
+				<p class="tiny">Not created, endorsed by or affiliated with Phish or Madison Square Garden. There is no sound. Contains flashing lights.</p>
+			</main>
+			<div id="reel" hidden><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><div id="bars"></div><div id="rcap"><b></b><h2></h2><p></p><div><button id="rback">Back</button><button class="gold" id="rnext">Next show</button></div></div><div id="rend" hidden><h2>That was all 18</h2><p>On a computer you can walk around the room yourself, in 3D. Open this same page there.</p><button class="gold" id="ragain" style="margin:8px 0 18px">Watch again</button><p class="tiny">Not created, endorsed by or affiliated with Phish or Madison Square Garden.</p></div></div>
+			<div id="film" hidden><video muted playsinline preload="none"></video><div id="fcap"><div><b></b><h2></h2><p></p></div><div><span id="fsay">The next show is on its way</span><button class="gold" id="fnext" disabled>Next show</button></div></div></div>
+					</div>
+		<div id="status">
+			
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script>
+// For "Test my computer": how long loading took, the screen's own speed, and the report to copy. Nothing is sent anywhere.
+(()=>{const m={},gaps=[];let p=0;window.gardenAway=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)window.gardenAway++});
+const tick=t=>{if(p)gaps.push(t-p);p=t;if(gaps.length<30)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+// The page is the title card: buttons work at once, and a click made early is kept until the room is ready.
+const $=i=>document.getElementById(i),TOTAL=__TOTAL__;let bytes=0,picked='';window.gardenPick='';window.gardenMarks=m;let card3d='';
+const paint=()=>{if(!$('fill'))return;const u=Math.min(bytes/TOTAL,1);$('fill').style.transform='scaleX('+(m.ready?1:u*.85+(m.start?.08:0))+')';$('say').textContent=m.ready?'Dimming the lights':u<.995?'Opening the doors, '+Math.round(u*100)+'%':'Filling 22,000 seats'};
+window.gardenBytes=n=>{bytes+=n;if(picked)paint()};
+window.gardenMark=n=>{m[n]=performance.now();if(picked)paint();if($('fnext'))tell()};
+// The first show plays at once as a film made from the game itself, while the 3D room loads behind it; the room takes over with the show after it.
+const FILMS={1995:['The Time Factory','Scientists run the machines that move time forward. Father Time rises above the band in his bed. At midnight he is reborn as Baby New Year.'],2024:["Conjurors of Thunder","A carved face comes down in pieces and locks together over the band as the count ends."]};
+// Phones watch upright films of all 18 shows; the 3D room is too heavy for them and is never downloaded there.
+const phone=window.gardenPhone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;const REELS=[["1995","The Time Factory","Scientists run the machines that move time forward. Father Time rises above the band in his bed. At midnight he is reborn as Baby New Year."],["1997","The udder ball","A huge white sphere hides the scoreboard, and strange pictures crawl over it: fried eggs, udder balls, olives. Look straight up."],["1998","Creatures and glowrings","No giant prop this year. A devil, a unicorn and other costumed dancers come out among the crowd, handing out glowrings before a midnight of sparks and balloons."],["2002","Snow and pixies","The first show back after two years away. A mirror ball comes down, snow falls from the rafters, and dancers in white move through the crowd on stilts and stepladders."],["2010","The flying hot dog","The band climbs into a giant hot dog and flies over the crowd, from the far end of the floor to the stage."],["2011","Steam","A kettle boils, and things start to float: an amp, a vacuum, a fan with his piece of barricade, then half the room."],["2012","The golf carts","The stage turns into a golf course, and golf carts race around the band while they play."],["2013","The JEMP truck","For the band's 30th year, a whole set of originals from the back of an old truck in the middle of the floor. The mic stands are hockey sticks."],["2015","The hourglass","The lights go out, and the band turns up behind you, inside a giant hourglass of light."],["2016","The flying umbrellas","Dancers in masks let go of their umbrellas, and the umbrellas light up and dance in the air above a falling rain."],["2017","The ship","A pirate ship is built around the band, and the glowing wristbands in the crowd become the sea."],["2018","Mercury","Aerialists rise in golden nets, then Trey and Mike fly out over the crowd in silver suits, still playing."],["2019","Send in the Clones","Each player flies on his own colour while clones dance below. Trey's platform really did get stuck up there at the end; that part was not planned."],["April 2022","The ocean","The New Year's shows were postponed to April that year. A whale and dolphins swim through the air above you."],["2022","The time machine","Forty years of Phish. The cage counts through the years while a choir, a marching band and a barbershop quartet pile onto the stage around a giant cake."],["2023","Gamehendge","Phish acts out its own fairy tale: lizards, an evil king called Wilson, and a famous bird that steals a book."],["2024","Conjurors of Thunder","A carved face comes down in pieces and locks together over the band as the count ends."],["2025","It's Ice Cream","Milk cartons dance under a giant MISSING carton for the song Spock's Brain. It tips and pours, and a giant bomb pop blasts out of the freezer at midnight. The rider is a dummy, as it was on the night."]];
+if(phone){document.querySelector('[data-go=check]').parentNode.remove();document.querySelector('#front main p.big+p').textContent='Watch them one after another. On a computer you can also walk around the room yourself.'}
+const real=window.fetch.bind(window),reel=go=>{const L=REELS.map((_,i)=>i),V=[...document.querySelectorAll('#reel video')];if(go=='shuffle')for(let i=17;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}
+const cap=$('rcap'),clips={};let at=-1,cur=0;$('bars').innerHTML='<i></i>'.repeat(18);
+// Whole clips are fetched first and played from memory: iPhones refuse a video from hosts that cannot serve it in pieces.
+const clip=k=>clips[L[k]]||(clips[L[k]]=(async()=>{for(let n=0;;n++)try{const r=await real('v_'+REELS[L[k]][0].replace(' ','_')+'.mp4');if(!r.ok)throw 0;return URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}))}catch(e){await new Promise(z=>setTimeout(z,Math.min(800*2**n,8000)))}})());
+const show=async k=>{if(k<0)return;if(k>17){V.forEach(v=>v.pause());$('rend').hidden=false;return}$('rend').hidden=true;at=k;
+const s=REELS[L[k]];cap.querySelector('b').textContent='SHOW '+(k+1)+' OF 18   '+(s[0].startsWith('April')?'APRIL 2022':"NEW YEAR'S EVE "+s[0]);cap.querySelector('h2').textContent=s[1];cap.querySelector('p').textContent=s[2];$('rback').disabled=k==0;[...$('bars').children].forEach((b,i)=>b.className=i<=k?'on':'');m.reel=k;
+const u=await clip(k);if(at!=k)return;const old=V[cur],v=V[1-cur];cur=1-cur;old.onended=null;v.onended=()=>{if(at==k)show(k+1)};v.onplaying=()=>{if(V[cur]!==v)return;v.classList.add('on');old.classList.remove('on');old.pause()};v.src=u;v.play().catch(()=>{});if(k<17)clip(k+1)};
+$('rnext').onclick=()=>show(at+1);$('rback').onclick=()=>show(at-1);$('ragain').onclick=()=>show(0);let x0=0;const R=$('reel');R.ontouchstart=e=>{x0=e.touches[0].clientX};R.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60&&$('rend').hidden)show(at+(d<0?1:-1))};R.hidden=false;show(0)};
+window.gardenWant='';let filmOver=false,live=false;window.gardenNext='';const nextIn=()=>window.gardenNext!=''&&'next:'+window.gardenNext in m,tell=()=>{if(nextIn()){$('fnext').disabled=false;$('fsay').textContent=filmOver?'':'From the next show on, you can walk around the room';goLive()}};window.gardenSoon=y=>{window.gardenNext=y;tell()};
+const goLive=()=>{if(!live&&(filmOver&&nextIn())){live=true;$('fsay').textContent='';window.gardenPick='after'}};
+const film=go=>{const y=go=='walk'?1995:[1995,2024][Math.random()*2|0],v=document.querySelector('#film video'),c=$('fcap');window.gardenWant=go+':'+y;
+c.querySelector('b').textContent="SHOW 1 OF 18   NEW YEAR'S EVE "+y;c.querySelector('h2').textContent=FILMS[y][0];c.querySelector('p').textContent=FILMS[y][1];
+const none=()=>{if(live||v.dataset.ok)return;$('film').hidden=true;window.gardenWant='';live=true;window.gardenPick=go;window.gardenStart()};
+v.onplaying=()=>{v.dataset.ok=1;setTimeout(window.gardenStart,700);if(!m.film)m.film=performance.now()};v.onended=()=>{filmOver=true;if(!nextIn())$('fsay').textContent='Bringing in the next show';goLive()};
+$('fnext').onclick=()=>{filmOver=true;goLive()};$('film').hidden=false;
+const get=()=>fetch('f_'+y+'.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.onerror=none;v.src=URL.createObjectURL(b);return v.play()}).catch(none);
+let tried=0;const again=()=>{if(!tried++&&!v.dataset.ok)get()};v.onerror=again;v.src='f_'+y+'.mp4';const p=v.play();if(p)p.catch(again)};
+document.querySelectorAll('#front [data-go]').forEach(b=>b.onclick=()=>{if(picked)return;if(phone){reel(b.dataset.go);return}picked=b.dataset.go;if(picked!='check'){film(picked);return}window.gardenPick=picked;window.gardenStart();document.querySelectorAll('#front button').forEach(x=>x.disabled=true);$('wait').hidden=false;paint()});
+window.gardenHide=()=>{const f=$('front');f.style.opacity=0;f.style.pointerEvents='none';setTimeout(()=>f.remove(),600);$('canvas').focus()};
+// One small pack per show, fetched one after another once the core is in; a show that is wanted now goes first.
+const got={},run={},line=['y1997','y1995','y1998','y2002','hotdog','riders','y2011','cart','y2013','petrichor','y2018','y2019','whale','y2022','gamehendge','y2024','y2025'];
+const pull=n=>run[n]||(run[n]=(async()=>{for(let k=0;;k++){try{const r=await real('p_'+n+'.bin');if(!r.ok)throw 0;got[n]=await r.arrayBuffer();return}catch(e){await new Promise(z=>setTimeout(z,Math.min(1000*2**k,15000)))}}})());
+window.gardenPack=n=>{pull(n)};window.gardenGot=n=>n in got;window.gardenTake=n=>{const b=got[n];got[n]=0;return b};
+if(!phone)(async()=>{while(!m.files||!m.engine)await new Promise(z=>setTimeout(z,300));for(const n of line)await pull(n)})();
+window.gardenInfo=()=>{let g=card3d||'not reported';if(!card3d)try{const x=document.createElement('canvas').getContext('webgl2'),e=x.getExtension('WEBGL_debug_renderer_info');g=x.getParameter(e?e.UNMASKED_RENDERER_WEBGL:x.RENDERER);card3d=g;const l=x.getExtension('WEBGL_lose_context');if(l)l.loseContext()}catch(e){}
+const s=n=>m[n]?(m[n]/1000).toFixed(1)+' s':'not measured',q=gaps.slice().sort((a,b)=>a-b)[gaps.length>>1];
+return 'Browser: '+navigator.userAgent+'\nGraphics: '+g+'\nWindow: '+innerWidth+' x '+innerHeight+', pixel ratio '+devicePixelRatio+(q?', screen about '+Math.round(1000/q)+' Hz before loading (rough)':'')+'\nLoading: game files in by '+s('files')+', program started by '+s('start')+', film playing by '+s('film')+', room ready by '+s('ready')+', first show on screen by '+s('show')};
+window.gardenReport=t=>{const d=document.createElement('div');d.id='report';d.style.cssText='position:fixed;inset:0;z-index:10;background:#0b0f18;color:#f2ede2;font:17px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;gap:14px;padding:24px;box-sizing:border-box;touch-action:auto';
+d.innerHTML='<b style="font-size:24px">Test finished. Copy this report and paste it to Claude.</b><textarea readonly style="flex:1;min-height:0;background:#141a27;color:#f2ede2;border:1px solid #39445c;border-radius:8px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;user-select:text;-webkit-user-select:text"></textarea><div style="display:flex;gap:12px"><button id="rc" style="background:#ffcc40;color:#14100a">Copy the report</button><button id="rx" style="background:#333f57;color:#f2ede2">Close</button></div>';
+const a=d.querySelector('textarea'),c=d.querySelector('#rc'),x=d.querySelector('#rx');a.value=t;for(const b of[c,x])b.style.cssText+=';border:0;border-radius:8px;padding:12px 22px;font:600 18px system-ui,sans-serif;cursor:pointer';
+c.onclick=async()=>{let ok=false;a.focus();a.select();try{ok=document.execCommand('copy')}catch(e){}if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(e){}c.textContent=ok?'Copied':'Press Command+C to copy'};
+x.onclick=()=>{d.remove();document.getElementById('canvas').focus()};document.body.appendChild(d)}})();
+</script>
+<script>
+// The engine and the core data (room, audience, words) ship gzipped; unpack them in the page.
+// They download at once, but the engine only starts once the film is on screen (gardenGo): starting it freezes the page for a moment, and a click must never wait for that.
+window.gardenGo=new Promise(z=>window.gardenStart=z);
+(()=>{const real=window.fetch.bind(window),map={'index.wasm':['wasm.bin','application/wasm','engine'],'index.pck':['core.bin','application/octet-stream','files']};
+const load=async(f,mark)=>{for(let k=0;;k++){let n=0;try{const r=await real(f);if(!r.ok)throw Error(f+' '+r.status);const d=r.body.getReader(),q=[];for(;;){const x=await d.read();if(x.done)break;n+=x.value.length;window.gardenBytes(x.value.length);q.push(x.value)}window.gardenMark(mark);return new Blob(q)}catch(e){window.gardenBytes(-n);if(k>4)throw e;await new Promise(z=>setTimeout(z,1000*2**k))}}};
+const early={};if(!window.gardenPhone)for(const k in map){early[k]=load(map[k][0],map[k][2]);early[k].catch(()=>{})}
+window.fetch=async(u,o)=>{const n=String(u&&u.url||u).split('?')[0].split('/').pop(),q=map[n];if(!q)return real(u,o);const b=await early[n];return new Response(b.stream().pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'Content-Type':q[1]}})}})();
+</script>
+<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8398448,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		document.getElementById('front').remove();
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (window.gardenPhone) { } else if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		window.gardenGo.then(() => engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		})).then(() => {
+			window.gardenMark('start'); setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
